@@ -39,7 +39,7 @@
       $(".tip").classList.add("dismissed");
       return;
     }
-    if (event.target === $("#findSample") && event.target.value) return;
+    if (event.target.matches('input[type="search"]') && event.target.value) return;
     showCatalog(false);
   });
   for (const chapter of chapters) {
@@ -48,6 +48,12 @@
     heading.textContent = title;
     chapter.prepend(heading);
     const button = document.createElement("button");
+    if (chapter.id === "settings") {
+      const group = document.createElement("div");
+      group.textContent = "Interfaces";
+      group.className = "interface-label";
+      $("#chapters").append(group);
+    }
     button.innerHTML = icon(iconName) + title;
     button.setAttribute("aria-controls", chapter.id);
     button.setAttribute("aria-pressed", String(!chapter.hidden));
@@ -55,7 +61,7 @@
       if (chapter.id !== "artwork") previewMotion("off");
       if (chapter.id !== "feedback" && pending) finishRequest();
       for (const sibling of chapters) sibling.hidden = sibling !== chapter;
-      for (const entry of $("#chapters").children) entry.setAttribute("aria-pressed", String(entry === button));
+      for (const entry of $("#chapters").querySelectorAll("button")) entry.setAttribute("aria-pressed", String(entry === button));
       specimens.scrollTop = 0;
     };
     $("#chapters").append(button);
@@ -445,10 +451,13 @@
   new MutationObserver(syncMotion).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   motion.addEventListener("change", syncMotion);
   syncMotion();
-  const [view, section] = location.hash.slice(1).split("/");
-  if (view === "components") {
+  function openSection() {
+    const [view, section] = location.hash.slice(1).split("/");
+    if (view !== "components") return;
     const chapter = chapters.find(item => item.id === section);
     if (chapter) $('#chapters [aria-controls="' + chapter.id + '"]').click();
     showCatalog(true);
   }
+  window.addEventListener("hashchange", openSection);
+  openSection();
 })();

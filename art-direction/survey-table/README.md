@@ -24,6 +24,16 @@ The curved arrow on the desk resets its records and chats after confirmation. Re
 | Feedback & overlays | Inspect warnings, open a dialog or popover, focus the plus icon for its tooltip and request a reply. |
 | [Map & motion](index.html#components/artwork) | Choose **Show all animations** to play the traveller and all 16 animated landmarks together. The bridge is static. Leaving the section or enabling reduced motion stops the preview. |
 
+## Try the representative interfaces
+
+Open **Components → Interfaces** to try the three tasks reviewed in [Phase 4](interfaces.md). The notes include expected results, a component inventory and limits of the examples.
+
+| Interface | Try it |
+| --- | --- |
+| [Route settings](index.html#components/settings) | Search for **frost**, change the limit and compare the route before saving. |
+| [Illustrated Chronicle](index.html#components/chronicle) | Read *The last crossing*, hide Contents, mark a passage and resume it from another chapter. |
+| [Trade ledger](index.html#components/ledger) | Combine filters, search by vessel, sort by silver and recover from an empty result. |
+
 ## Verify the example
 
 With Node.js and Playwright available, run `node walkthrough.cjs --edge` from this directory for Microsoft Edge or `node walkthrough.cjs` for Playwright Chromium. The [walkthrough](walkthrough.cjs) tests both views offline at 1366 × 768 and 1600 × 900.

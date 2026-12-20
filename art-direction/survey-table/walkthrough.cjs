@@ -57,7 +57,7 @@ async function verify(browser, width, height) {
   await key("Alt+r");
   await page.keyboard.type(draft);
   await click("#components");
-  assert.equal(await el("#chapters button").count(), 7);
+  assert.equal(await el("#chapters button").count(), 10);
   assert.ok(await el("main").evaluate(n => n.inert));
   await click("#exampleEditor .md-link");
   assert.equal(await text("#exampleEditor .md-h1"), "Oakhaven");
@@ -155,6 +155,84 @@ async function verify(browser, width, height) {
   await el("#replyProgress .traveller").waitFor();
   await el("#replyProgress .traveller").waitFor({ state: "detached" });
 
+  await chapter("settings");
+  assert.equal(await text("#settingCount"), "12 of 12");
+  await el("#settingSearch").fill("frost");
+  assert.equal(await text("#settingCount"), "1 of 12");
+  assert.equal(await text("#crossing"), "Stone Bridge");
+  await el("#route-frost").selectOption("−10 °C");
+  assert.equal(await text("#crossing"), "Oak Ferry");
+  assert.match(await text("#journey"), /68 miles/);
+  await el("#settingSearch").fill("no such setting");
+  await click("#noSetting button");
+  assert.equal(await text("#routeStatus"), "1 unsaved");
+  await click("#routeSave");
+  await click("#routeDefault");
+  assert.equal(await text("#crossing"), "Stone Bridge");
+  await click("#routeCancel");
+  assert.equal(await text("#routeStatus"), "Saved");
+  assert.equal(await el("#route-frost").inputValue(), "−10 °C");
+
+  await chapter("chronicle");
+  const reader = el("#storyScroll");
+  const topBlock = () => reader.evaluate(pane => {
+    const top = pane.getBoundingClientRect().top;
+    return [...pane.querySelectorAll("h4, p, figure")].find(n => n.getBoundingClientRect().bottom > top).textContent;
+  });
+  await el("#storyText figure").first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector("#storyText img").naturalWidth > 0);
+  await click("#storyLinks button:nth-child(2)");
+  await reader.evaluate(pane => { pane.scrollTop += 125; });
+  const marked = await topBlock();
+  assert.match(marked, /twelve bells/);
+  await click("#addBookmark");
+  await click("#toggleContents");
+  assert.equal(await topBlock(), marked);
+  await click("#toggleContents");
+  assert.equal(await topBlock(), marked);
+  await click("#storyLinks button:nth-child(3)");
+  await page.waitForFunction(() => document.querySelector("#storyText section:last-child img").naturalWidth > 0);
+  assert.match(await text("#readingProgress"), /twelfth cord/);
+  await click("#resumeStory");
+  assert.equal(await topBlock(), marked);
+  await page.setViewportSize({ width: 1100, height });
+  await el("#storyIndex").waitFor();
+  await click("#toggleContents");
+  assert.equal(await topBlock(), marked);
+  await click("#toggleContents");
+  await page.setViewportSize({ width, height });
+
+  await chapter("ledger");
+  assert.match(await text("#ledgerSummary"), /168 matching/);
+  await page.evaluate(() => { document.documentElement.style.fontSize = "150%"; });
+  await el("#ledgerHead button:text('Status')").scrollIntoViewIfNeeded();
+  assert.ok(await el("#ledgerScroll").evaluate(n => n.clientHeight > 0 && n.scrollWidth - n.clientWidth - n.scrollLeft <= 1));
+  await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+  await click("#nextPage");
+  assert.equal(await text("#pageCount"), "2 of 9");
+  await el("#pageSize").selectOption("50");
+  assert.equal(await el("#ledgerRows tr").count(), 50);
+  await click("#ledgerHead button:text('Silver')");
+  await click("#ledgerHead button:text('Silver')");
+  const amounts = (await el("#ledgerRows td:nth-child(6)").allTextContents()).map(v => Number(v.replace(",", "")));
+  assert.deepEqual(amounts, [...amounts].sort((a, b) => b - a));
+  await el("#portFilter").selectOption("Salt Gate");
+  await el("#cargoFilter").selectOption("Lamp oil");
+  await el("#stateFilter").selectOption("Delivered");
+  await el("#findCargo").fill("north star");
+  assert.equal(await el("#ledgerRows tr").count(), 1);
+  assert.match(await text("#ledgerRows"), /ST-4101/);
+  assert.match(await text("#ledgerSummary"), /1 matching shipment · 48 silver/);
+  await el("#findCargo").fill("missing");
+  assert.ok(await el("#nextPage").isDisabled());
+  assert.equal(await el("#ledgerRows tr").count(), 0);
+  await click("#noShipment button");
+  assert.match(await text("#ledgerSummary"), /168 matching/);
+  await chapter("chronicle");
+  assert.equal(await topBlock(), marked);
+  await chapter("settings");
+  assert.equal(await el("#route-frost").inputValue(), "−10 °C");
+
   await chapter("artwork");
   assert.equal(await el("#landmarkList figure").count(), 17);
   const previewActive = () => page.waitForFunction(() => {
@@ -221,6 +299,11 @@ async function verify(browser, width, height) {
   assert.ok(await el("#stillExample").isDisabled());
   assert.ok(await el("#playAll").isDisabled());
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  for (const section of ["ledger", "settings", "chronicle"]) {
+    await page.goto(url + "?direct#components/" + section);
+    await el("#" + section).waitFor();
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  }
   assert.deepEqual(errors, []);
   await page.close();
   console.log(width + " × " + height + " passed");

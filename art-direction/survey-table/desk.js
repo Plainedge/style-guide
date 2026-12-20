@@ -2,6 +2,9 @@ const $ = selector => document.querySelector(selector);
 const escapeText = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const paths = {
+  book: "M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
+  table: "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11",
   sidebar: "M3 4h18v16H3zM9 4v16M16 9l-3 3 3 3",
   collection: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   letter: "M3 5h18v14H3z M3 6l9 7 9-7 M3 19l6-8m6 0 6 8",
@@ -128,6 +131,9 @@ function trackReading(pane, key, followEnd = false) {
   }
   let restoredTop;
   function remember() {
+    // Resizing the showcase can clamp the desk underneath it. Keep the
+    // passage captured when the user left the desk until they return.
+    if ($("main").inert) return;
     if (pane.scrollTop === restoredTop) return;
     if (followEnd && pane.scrollHeight - pane.clientHeight - pane.scrollTop <= 1) {
       delete positions[key()];

@@ -7,10 +7,13 @@
   <link rel="stylesheet" href="desk.css">
   <link rel="stylesheet" href="map.css">
   <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="interfaces.css">
   <script defer src="asterfall.js"></script>
   <script defer src="workspace.js"></script>
   <script defer src="editor.bundle.js"></script>
   <script defer src="desk.js"></script>
+  <script defer src="interfaces.js"></script>
+  <script defer src="chronicle.js"></script>
   <script defer src="components.js"></script>
 </head>
 <body>
@@ -460,6 +463,74 @@
         <div id="landmarkList" class="marks"></div>
         <h3>Interface icons</h3>
         <div id="iconList" class="marks"></div>
+      </section>
+
+      <section id="settings" class="interface" data-title="Route settings" data-icon-name="options" hidden>
+        <div class="tools-row">
+          <label class="search"><span data-icon="search"></span><input type="search" placeholder="Find a setting" aria-label="Find a setting" id="settingSearch"></label>
+          <span id="settingCount" role="status"></span>
+          <span class="push"></span>
+          <span id="routeStatus" role="status">Saved</span>
+          <button id="routeCancel" class="outlined" disabled>Discard</button>
+          <button id="routeSave" data-icon="save" class="primary" disabled>Save</button>
+        </div>
+        <div class="split-example">
+          <div class="setting-list scroll" tabindex="0" role="region" aria-label="Route options">
+            <div id="routeChoices"></div>
+            <div id="noSetting" hidden>No matching settings. <button class="outlined">Clear search</button></div>
+          </div>
+          <div class="inspector">
+            <h3>Journey preview</h3>
+            <div class="route-path">
+              <span>Oakhaven</span><span id="crossing"></span><span>Salt Gate</span>
+            </div>
+            <dl id="journey"></dl>
+            <p id="consequence"></p>
+            <small>Preview updates as you edit. Saved values last until you reload the desk.</small>
+            <button class="outlined" id="routeDefault" data-icon="reset">Restore defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="chronicle" class="interface" data-title="Illustrated Chronicle" data-icon-name="book" hidden>
+        <div class="tools-row">
+          <button id="toggleContents" class="outlined" data-icon="sidebar" aria-expanded="true" aria-controls="storyIndex">Contents</button>
+          <small id="readingProgress"></small>
+          <span class="push"></span>
+          <button id="addBookmark" data-icon="bookmark">Mark passage</button>
+          <button id="resumeStory" class="outlined" disabled>Resume</button>
+        </div>
+        <div class="story-body">
+          <div id="storyIndex" class="tree">
+            <h3>The last crossing</h3>
+            <div id="storyLinks"></div>
+            <h3>Bookmark</h3>
+            <small id="markedPassage" role="status">No passage marked</small>
+          </div>
+          <div id="storyScroll" class="scroll" tabindex="0" role="region" aria-label="The last crossing">
+            <div id="storyText"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ledger" class="interface" data-title="Trade ledger" data-icon-name="table" hidden>
+        <div class="tools-row">
+          <label class="search"><span data-icon="search"></span><input type="search" placeholder="Search shipments" aria-label="Search shipments" id="findCargo"></label>
+          <select id="portFilter" aria-label="Filter by destination"><option value="">All destinations</option></select>
+          <select id="cargoFilter" aria-label="Filter by cargo"><option value="">All cargo</option></select>
+          <select id="stateFilter" aria-label="Filter by status"><option value="">All statuses</option></select>
+          <button id="clearLedger" data-icon="reset">Clear filters</button>
+        </div>
+        <div class="ledger-summary" role="status" id="ledgerSummary"></div>
+        <div id="ledgerScroll" class="scroll" tabindex="0" role="region" aria-label="Shipment results">
+          <table aria-label="Trade shipments"><thead><tr id="ledgerHead"></tr></thead><tbody id="ledgerRows"></tbody></table>
+          <div id="noShipment" hidden><p>No shipments match these filters.</p><button class="outlined">Show all shipments</button></div>
+        </div>
+        <div class="tools-row ledger-footer">
+          <label>Rows per page <select id="pageSize"><option>10</option><option selected>20</option><option>50</option></select></label>
+          <span class="push"></span>
+          <button id="previousPage" class="outlined">Previous</button><span id="pageCount" aria-live="polite"></span><button id="nextPage" class="outlined">Next</button>
+        </div>
       </section>
     </div>
   </section>
