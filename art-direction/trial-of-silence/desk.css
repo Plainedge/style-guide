@@ -28,7 +28,6 @@ h2 { font: 1.36rem/1.35 var(--serif); color: var(--gold); }
 header, .brand, .bar, .tabs, .tab, .search, nav, summary, form div, .agent > div { display: flex; align-items: center; }
 header { padding: .6rem 1rem; background: #10181a; border-bottom: 1px solid var(--edge); gap: .6rem; color: #d3dcd8; }
 .brand { gap: .6rem; color: var(--gold); font: small-caps 1.55rem var(--serif); letter-spacing: .055em; padding-right: 1.25rem; border-right: 1px solid var(--edge); }
-#crumb { margin-right: auto; color: var(--muted); white-space: pre; }
 #reset, dialog button { border: 1px solid #51605f; }
 main { display: flex; flex: 1; min-height: 0; min-width: 44rem; }
 aside, #Annals, #document, #chat { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
@@ -146,5 +145,4 @@ dd { margin: 0; }
 dt { color: var(--gold); }
 @media (max-width: 66rem) {
   aside { position: absolute; left: 0; top: 3.5rem; bottom: 0; background: var(--base); z-index: 2; box-shadow: 1rem 0 2rem #0005; }
-  #crumb { visibility: hidden; width: 0; }
 }

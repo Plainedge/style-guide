@@ -143,6 +143,21 @@ export function create(parent, onEdit, resolve, openRecord) {
   }
   return {
     open,
+    // Offscreen lines may be replaced by a single gap in the DOM. Keep the
+    // reading position in source lines even when that gap changes size.
+    lineAtHeight(y) {
+      if (y < view.documentTop) return 0;
+      return view.state.doc.lineAt(view.lineBlockAtHeight(y - view.documentTop).from).number;
+    },
+    lineBounds(number) {
+      const doc = view.state.doc;
+      const start = doc.line(Math.min(number, doc.lines)).from;
+      const { node } = view.domAtPos(start);
+      const line = (node.nodeType === 1 ? node : node.parentElement).closest(".cm-line");
+      if (line) return line.getBoundingClientRect();
+      const block = view.lineBlockAt(start);
+      return { top: view.documentTop + block.top, height: block.height };
+    },
     focus() { view.focus(); },
     reset() { states.clear(); record = undefined; },
     placeCaret(offset) {

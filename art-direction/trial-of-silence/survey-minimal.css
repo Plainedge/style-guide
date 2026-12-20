@@ -1,0 +1,175 @@
+#surveyChart, #previewWalk, #walkPreview { display: none; }
+
+/* Interpolate the value in the SVG paint pass. A direct opacity transition
+   can rasterize the entire group of landmarks at a lower resolution. */
+@property --landmark-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* The trip clock runs continuously. The walker samples it once per frame. */
+@property --trail-position {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+body.minimal[data-desk="survey"] {
+  --base: #101718;
+  --paper: #192122;
+  --wash: #151d1f;
+  --tone: #233234;
+  --edge: #354647;
+  --muted: #a7b9b7;
+  --ink: #e6e9e3;
+  color: var(--ink);
+
+  & #editor .md-h2 { color: #a1c9c3; }
+  & #warning { background: #2b2821; }
+  & #note .review {
+    background: var(--paper);
+    border-top: 1px solid var(--trim);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  & .source { border-color: var(--edge); }
+  & .review small, & #passage { color: var(--gold); }
+  & .review button:hover { color: var(--ink); background: #ffffff0e; }
+  & .review :focus-visible { outline-color: var(--gold); }
+  & #accept, & #reject { border-color: var(--trim); }
+  & #accept:enabled { background: var(--gold); color: #221d15; }
+  & #accept:enabled:hover { background: #ffe2ae; }
+  & #accept:focus-visible:enabled { outline-color: var(--base); }
+
+  & header { container-type: inline-size; min-height: min(2.5vw, 4.25rem); }
+  & .desk-choice { margin-left: .55rem; }
+  & #surveyChart {
+    display: block;
+    position: relative;
+    align-self: stretch;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 180rem;
+    margin-inline: auto;
+    margin-block: -.46rem;
+    overflow: hidden;
+    pointer-events: none;
+    --fade: min(9%, 5rem);
+    mask-image: linear-gradient(to right, transparent, black var(--fade) calc(100% - var(--fade)), transparent);
+  }
+  & #surveyChart svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Keep each icon's paint bounds independent as taller landmarks fade in. */
+  & #surveyStops circle { fill: #172121; stroke: #e4b977; stroke-width: 1.3; opacity: .92; }
+  & #surveyStops use { opacity: calc(.92 * var(--landmark-opacity, 1)); transition-property: none; }
+  & #surveyStops use[opacity="0"] { --landmark-opacity: 0; }
+  &:not(.still) #surveyStops use { transition: --landmark-opacity 2.25s ease-in-out; }
+  & #surveyStops use, & .survey-response .destination {
+    --phase: calc(var(--visit, 0) * 1turn);
+    --sway: sin(3 * var(--phase));
+    --glow: calc(.5 - .5 * cos(2 * var(--phase)));
+    --flicker: calc(.7 * sin(7 * var(--phase)) + .3 * sin(11 * var(--phase)));
+  }
+  &:not(.still) #previewWalk {
+    display: inline-flex;
+    color: var(--muted);
+    font: .77rem "Segoe UI", sans-serif;
+    padding: .35rem .4rem;
+    white-space: nowrap;
+  }
+  &:not(.still) #previewWalk:is(:hover, [aria-pressed=true]) { color: var(--gold); }
+  & #previewWalk[aria-pressed=false] rect, & #previewWalk[aria-pressed=true] path { display: none; }
+  & form > div { container-type: inline-size; }
+  @container (width < 17rem) {
+    & #previewWalk span { display: none; }
+  }
+  & #walkPreview:not(:empty) { display: block; padding: .25rem .85rem; }
+  & .survey-response {
+    display: flex;
+    align-items: center;
+    gap: min(4%, .75rem);
+    color: var(--muted);
+    font: italic 1rem var(--serif);
+  }
+  & .survey-response svg {
+    width: calc(88 * var(--map-unit, 1px));
+    mask-image: linear-gradient(to right, transparent, black 24% 76%, transparent);
+  }
+  & .traveller { color: var(--gold); }
+  & #surveyChart .traveller {
+    offset-rotate: 0deg;
+    offset-distance: var(--trail-position);
+  }
+  &:not(.still) #surveyChart .traveller {
+    animation: trace-route var(--trip-duration) var(--trip-timing) infinite alternate;
+  }
+  & .walker { scale: .7; }
+  & .survey-response .walker { scale: .875; }
+  & .walker .staff { stroke-width: 1.7; }
+
+  @media (max-width: 66rem) {
+    & #surveyChart { margin-block: -.25rem; }
+  }
+  @container (width < 37rem) {
+    & #surveyChart { order: 1; flex-basis: 100%; height: 2.4rem; margin-block: 0; }
+  }
+}
+
+/* SVG <use> instances inherit their own visit phase. All gestures finish
+   at the resting silhouette, including the rotationally symmetric wheels. */
+.map-sails { transform: rotate(calc(var(--visit, 0) * 90deg)); }
+.map-wheel {
+  transform-origin: 8px -8px;
+  transform: rotate(calc(var(--visit, 0) * -180deg));
+}
+.map-flame {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: skewX(calc(9deg * var(--sway))) scaleY(calc(1 + .24 * var(--flicker)));
+  opacity: calc(.9 + .1 * var(--flicker));
+}
+.map-pennant { transform: skewY(calc(10deg * var(--sway))) scaleX(calc(1 - .12 * var(--glow))); }
+.map-light { opacity: calc(1 - .48 * var(--glow)); }
+.map-offering { transform: translateY(calc(-1.5px * var(--glow))); }
+.map-star {
+  transform-origin: 0 -28px;
+  transform: scale(calc(1 + .28 * var(--glow))) rotate(calc(12deg * var(--sway)));
+}
+.map-sign {
+  transform-origin: 13px -12px;
+  transform: rotate(calc(9deg * var(--sway)));
+}
+.map-bell {
+  transform-origin: -9px -15px;
+  transform: rotate(calc(22deg * var(--sway)));
+}
+.map-canopy {
+  transform-origin: 0 -11px;
+  transform: rotate(calc(4deg * sin(2 * var(--phase))));
+}
+.map-eyes {
+  /* Open twice, with a brief blink halfway through the visit. */
+  --open: clamp(0, 4 * abs(sin(var(--phase))) - .25, 1);
+  opacity: var(--open);
+  transform-origin: 0 -23.5px;
+  transform: scaleY(var(--open));
+}
+.map-ghost {
+  --rise: sin(.5 * var(--phase));
+  opacity: clamp(0, 2 * var(--rise) - .2, 1);
+  transform: translate(calc(1.6px * sin(2 * var(--phase))), calc(-9.5px * var(--rise)));
+}
+.map-motes {
+  opacity: var(--glow, 0);
+  transform: translate(calc(1.5px * var(--sway)), calc(-3px * var(--glow)));
+}
+
+@keyframes trace-route {
+  from { --trail-position: var(--start, 0%); }
+  to { --trail-position: var(--end, 100%); }
+}

@@ -1,10 +1,42 @@
 # Trial of Silence
 
-This is the shared exercise for [issue #13](https://github.com/Plainedge/style-guide/issues/13) and the [approved Discovery walkthrough](../../discovery/discovery-brief.md#trial-of-silence). The layout is a working baseline. [Issue #14](https://github.com/Plainedge/style-guide/issues/14) covers the three visual treatments and view switches.
+Try the [approved Discovery walkthrough](../../discovery/discovery-brief.md#trial-of-silence) at three different desks. Each uses the same [resettable workspace](https://github.com/Plainedge/style-guide/issues/13). These are the original alternatives. See the [comparison and decision](comparison/README.md) or go directly to the [approved Survey Table Minimalist reference](../survey-table/README.md).
 
 ## Run and reset
 
 Open [index.html](index.html) in a desktop browser. No server, installation, network connection or account is required. The records are local samples and the replies are scripted.
+
+Choose a desk at the top of the window. **Minimalist** or **Alt+M** puts away the illustrated objects and gives more space to the text. Open **Desk options** beside Minimalist for **Reduce motion** and keyboard shortcuts. The system preference for reduced motion also suppresses animation. The curved arrow resets the sample and keeps these choices.
+
+The owner clarified the [Discovery brief](../../discovery/discovery-brief.md#the-desk-and-the-work) after trying the first prototypes. Roughly a tenth of each edge is a guide to how much clutter to try. Objects can cross that area in either direction. In these experiments the writing belongs to the illustrated surfaces. When comparing them, check whether a writer can recognize and use the tools without first locating a separate application window.
+
+Try narrowing the window. The objects move closer together, then navigation becomes a drawer. Press **Ctrl+B** to bring it back. On the Survey Table, the button on the sidebar’s right edge moves to the left edge of the workspace when the sidebar closes. On the other desks, click **Asterfall** itself. Both work panes stay together. In a very small window or at high zoom you may need to scroll to reach the second pane or the end of a correction.
+
+## Three desks to try
+
+The test for each desk is whether the writer can tell where to look for a correction after scrolling back through the conversation. Try this with the scenery hidden, too.
+
+### [Courier’s Folio](index.html#folio)
+
+The postmasters of Oakhaven bound incoming letters into batches and stamped each packet in red wax. Open the stitched index on the left and write directly on the clipped sheet. Drag the **quill** to make room for the letters. Press the **wax seal** beside Send to dispatch a reply. The Lorekeeper’s correction travels with the message that delivered it. Follow the underlined title on the slip to put the cursor at the disputed line.
+
+This arrangement gives the record the full height of the desk. To reread an earlier exchange, the writer has to leave the correction. Mason could keep the slip in the message stream, with one history above it and the reply box below.
+
+### [Midnight Register](index.html#register)
+
+The night scribes stitched the Annals into a book of blue vellum. Read the record and correspondence on facing pages. Drag the **ribbon** to move the binding. Filter the loose index on the right with **Characters**, **Factions** or **Places**. **All** restores the index. Typing a new search looks across every section.
+
+The Lorekeeper’s footnote stays beneath the record as the conversation scrolls. **Fold** returns that space to the text. Follow **Footnote** in the transcript to reopen it. Check the linked title before applying a note while reading another record. For Mason, the single panel could keep its history and reply field while the footnote occupies the foot of the file editor.
+
+### [Survey Table](index.html#survey)
+
+Search the left index by name. Write on the chart on the left and read the Lorekeeper’s parchment slips on the right. Drag the divider between the two panes to adjust their widths. Press **Enter** or click the **wax seal** to send a reply. **Shift+Enter** adds a line. The reply grows to half the conversation pane, then scrolls.
+
+The surveyors lay the two readings and the reasoning across the bottom of both panes. This costs some height in each pane. **Fold** puts the strip away and **Compare readings** in the message brings it back. With Mason, one collapsible panel could hold history, messages and reply, with the strip spanning that panel and the file while the panel is open.
+
+In all three versions Mason would have one **New chat** action and no agent picker or conversation tabs. The [conversation guideline](../../guide/conversation.md) describes the shared behavior.
+
+## Edit and reset
 
 Click anywhere from the title to the last linked record and type Markdown directly. In Varrick’s first sentence, move the cursor from **rusted helm** to *First Emperor*. The editor reveals the marks around the phrase you’re editing and hides them when you move away.
 
@@ -36,8 +68,10 @@ The [offline bundle](editor.bundle.js) and [license notices](editor-licenses.txt
 
 [walkthrough.cjs](walkthrough.cjs) uses Node.js and Playwright for verification. From this directory, with `playwright` available to Node, run `node walkthrough.cjs --edge` for a locally installed Microsoft Edge or `node walkthrough.cjs` for Playwright Chromium. Add `--screenshots` to capture the starting, editing and pending states in the system temporary directory.
 
-The test loads the local page offline at 1366 × 768 and 1600 × 900. It exercises both outcomes, manual and draft edits, reset, chat recovery, resizing, focus, keyboard navigation and a conflict where the original sentence has changed. It also checks that conversations older than the first ten remain reachable.
+The test loads all three desks offline at 1366 × 768 and 1600 × 900. It exercises both outcomes in both views, a keyboard review with motion disabled, manual and draft edits, reset, chat recovery, resizing, focus and a conflict where the original sentence has changed. It also checks that conversations older than the first ten remain reachable and switches desks with a draft at 125% text size.
 
 ## Reuse the exercise
 
-[asterfall.js](asterfall.js) supplies the fictional records, dialogue and correction. [workspace.js](workspace.js) owns the record and conversation state. [desk.js](desk.js) connects it to the [page](index.html) and manages focus, navigation and reading positions. [desk.css](desk.css) provides the baseline appearance. Keep the sample and decision behavior shared when trying other layouts.
+[asterfall.js](asterfall.js) supplies the fictional records, dialogue and correction. [workspace.js](workspace.js) owns the record and conversation state. [desk.js](desk.js) connects it to the [page](index.html) and manages focus, navigation, reading positions and placement of the correction. [desk.css](desk.css) provides the baseline appearance. [directions.css](directions.css) lays out the desks. [objects.css](objects.css) attaches the [artwork](art/README.md) to the live controls and writing surfaces.
+
+Opening a tab highlights it for 180 ms. A new correction rises a quarter of a rem over 180 ms. Both effects start with the content already available. Minimalist view and reduced motion each make the changes immediate. These effects are experimental in the browser. Desktop parity and graphics costs still need comparison.

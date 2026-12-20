@@ -2,7 +2,7 @@
 
 A shared home for style decisions that people and agents can reuse across Plainedge projects.
 
-**Status** · The charter and repository structure are in place. No guidelines have been adopted yet.
+**Status** · The [guide index](guide/README.md) now covers the adopted foundations and interaction patterns from [Survey Table Minimalist](art-direction/survey-table/README.md). Open the [desk](art-direction/survey-table/index.html) or [component showcase](art-direction/survey-table/index.html#components) in a desktop browser to try them offline.
 
 ## Charter
 
