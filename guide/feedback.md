@@ -2,7 +2,7 @@
 
 ## When to use it
 
-Use these patterns when the interface must communicate a state, explain a blocked action, expose a secondary choice or ask for confirmation. Compare [Feedback & overlays](../art-direction/survey-table/index.html#components/feedback).
+Use these patterns when the interface must communicate a state, explain a blocked action, expose a secondary choice or ask for confirmation. Compare [Feedback & overlays](../index.html#components/feedback).
 
 ## Decision
 
@@ -22,7 +22,7 @@ Place feedback where the user made the choice or needs to act. Give a short text
 - **Tooltip** for a short explanation of a named control. Show it on hover and keyboard focus. Escape dismisses it. Keep necessary instructions visible elsewhere.
 - **Popover** for attached choices such as Reduce motion. Anchor it near the trigger, with .35rem separation in the reference. Keep it within reach at the viewport edge. Support Escape and outside dismissal.
 - **Dialog** for a decision that interrupts the task or a focused reference such as keyboard help. Give it a title and an explicit exit. Before a reset, name what would be lost and focus Cancel. While open, keep interaction inside the dialog.
-- **Full reference view** for a large collection such as the [showcase](../art-direction/survey-table/index.html#components). Preserve the underlying work, make it inactive and restore the previous focus and reading position on return.
+- **Full reference view** for a large collection such as the [showcase](../index.html#components). Preserve the underlying work, make it inactive and restore the previous focus and reading position on return.
 
 Use [surface and elevation treatments](surfaces.md) to express these relationships. Closing the top layer should return focus to its trigger or a logical successor. Escape should dismiss only the current layer. Avoid using color, motion or a transient message as the sole indication of an important state.
 

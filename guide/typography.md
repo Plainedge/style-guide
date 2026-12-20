@@ -43,7 +43,7 @@ Use the [palette](color.md) for text roles. [Corrections](corrections.md) specif
 
 ## Example
 
-In a field notebook, set the entry title in reading small caps, a subsection such as “Observations” in the section face and the account itself in reading text. Use a tracked label for the entry category, a compact label for **Save** and supporting text for the last edit time. Compare [Typography](../art-direction/survey-table/index.html#components/type).
+In a field notebook, set the entry title in reading small caps, a subsection such as “Observations” in the section face and the account itself in reading text. Use a tracked label for the entry category, a compact label for **Save** and supporting text for the last edit time. Compare [Typography](../index.html#components/type).
 
 ## How to check it
 

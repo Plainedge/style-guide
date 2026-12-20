@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -36 44 40" fill="none" stroke-linejoin="round" stroke-linecap="round" width="44" height="40"><g fill="#142223" stroke="#96aaa0" stroke-width="1.1">
+            <path d="M-13 0h26M-8 0l3-17h10L8 0zM-7-17l7-7 7 7zM-7-8H7"/>
+            <path d="M-1.5 0v-4q1.5-2 3 0v4M3-10v-2" stroke="#efbd76"/>
+            <g transform="translate(0 -17) rotate(34)" stroke="#dbbd88">
+              <path class="map-sails" d="M0-15v30M-15 0h30M0-15h3L2-5H0zM15 0v3L5 2V0zM0 15h-3l1-10h2zM-15 0v-3l10 1v2z"/>
+              <circle r="1.6" fill="#efbd76"/>
+            </g>
+          </g></svg>

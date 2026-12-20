@@ -2,7 +2,7 @@
 
 ## When to use it
 
-Use these roles for the dark appearance of a Plainedge interface. Map them to the consuming project's theme so a change to one role reaches every place that uses it. The [desk](../art-direction/survey-table/desk.css) names the core roles. The [showcase](../art-direction/survey-table/components.css) supplies additional states.
+Use these roles for the dark appearance of a Plainedge interface. Map them to the consuming project's theme so a change to one role reaches every place that uses it. The [desk](../examples/desk.css) names the core roles. The [showcase](../examples/components.css) supplies additional states.
 
 ## Decision
 
@@ -49,6 +49,6 @@ On a settings page, put categories on base and the open form on paper. Mark the 
 
 ## How to check it
 
-- Compare a typical screen with [Controls](../art-direction/survey-table/index.html#components/controls). Find the selected item and enabled action without hovering.
+- Compare a typical screen with [Controls](../index.html#components/controls). Find the selected item and enabled action without hovering.
 - Check foregrounds against their actual backgrounds, including highlighted words, focus outlines and hover states. Check selection, warnings and changes again in grayscale. Labels, symbols or position must still explain the state.
 - Check a screen with several panels. If every surface has a bright outline, return ordinary boundaries to edge. See [surfaces](surfaces.md) and [control states](controls.md).

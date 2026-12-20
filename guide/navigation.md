@@ -28,7 +28,7 @@ After closing the active tab, select a neighbor and move focus to it. Where an e
 
 ## Example
 
-In [Navigation](../art-direction/survey-table/index.html#components/navigation), search for “Whispers”, open the match, switch sections and return. In the [desk](../art-direction/survey-table/index.html), open a record and switch the index to Agents. The record should remain at the same passage while the index displays histories.
+In [Navigation](../index.html#components/navigation), search for “Whispers”, open the match, switch sections and return. In the [desk](../index.html#desk), open a record and switch the index to Agents. The record should remain at the same passage while the index displays histories.
 
 ## How to check it
 

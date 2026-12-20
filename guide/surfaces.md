@@ -36,7 +36,7 @@ The shadow values specify horizontal offset, vertical offset, blur and color. Th
 
 ## Example
 
-In a configuration editor, give the tree a base surface and the open file a paper surface. Put contextual settings in a popover next to their trigger. Use a modal to confirm clearing local edits. Compare the [working layers](../art-direction/survey-table/index.html#components/feedback).
+In a configuration editor, give the tree a base surface and the open file a paper surface. Put contextual settings in a popover next to their trigger. Use a modal to confirm clearing local edits. Compare the [working layers](../index.html#components/feedback).
 
 ## How to check it
 

@@ -5,7 +5,7 @@
 }
 .specimens:has(> .interface:not([hidden])) { padding: clamp(1rem, 2vw, 2rem) 3%; }
 .specimens > .interface { display: flex; flex-direction: column; height: 100%; min-height: 32rem; max-width: 84rem; }
-.interface h2 { padding-bottom: .7rem; }
+.interface .chapter-heading { padding-bottom: .7rem; }
 .interface h3 { margin: 0 0 1rem; }
 .tools-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding: 1rem 0; }
 .tools-row .search { margin: 0; flex: 0 1 18rem; }

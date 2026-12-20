@@ -1,6 +1,6 @@
 # Trial of Silence comparison and handoff
 
-The owner visually reviewed the desks and chose **Survey Table Minimalist** as the shared baseline. The [standalone desk](../../survey-table/README.md) preserves the selected appearance and adds a component showcase. The owner then reviewed the inline correction and simultaneous animation previews and requested the [shared guidelines](../../../guide/README.md).
+The owner visually reviewed the desks and chose **Survey Table Minimalist** as the shared baseline. The [standalone desk](../../../examples/README.md) preserves the selected appearance and adds a component showcase. The owner then reviewed the inline correction and simultaneous animation previews and requested the [shared guidelines](../../../guide/README.md).
 
 ## The same pending decision
 
@@ -21,7 +21,7 @@ The selected desk keeps the route, small landmarks, serif reading surface and go
 
 ## Browser evidence
 
-Both [the comparison walkthrough](../walkthrough.cjs) and [the standalone checks](../../survey-table/walkthrough.cjs) passed offline in headless Microsoft Edge 159 on Windows at 1366 × 768 and 1600 × 900. The comparison ran all three desks in both views. It exercises both outcomes, resizing, focus and draft recovery, with a keyboard-only review in minimalist mode. The fit assertion waits for the opening animation to settle. See the [run instructions](../README.md#repeat-the-browser-checks) for the screenshot option.
+Both [the comparison walkthrough](../walkthrough.cjs) and [the standalone checks](../../../examples/walkthrough.cjs) passed offline in headless Microsoft Edge 159 on Windows at 1366 × 768 and 1600 × 900. The comparison ran all three desks in both views. It exercises both outcomes, resizing, focus and draft recovery, with a keyboard-only review in minimalist mode. The fit assertion waits for the opening animation to settle. See the [run instructions](../README.md#repeat-the-browser-checks) for the screenshot option.
 
 For the separate text-size check, open the Order and the older conversation, follow the correction's passage link and set the root font size to 100%, 125% and 150% in sequence at 1366 × 768. Compare the settled review bounds with the containing transcript or note. The table gives the **review height in CSS pixels**, rounded, and indicates where part of it fell outside the visible pane.
 
@@ -40,4 +40,4 @@ Only Survey Table kept the entire review visible at 125% in both views in this c
 
 - [Comparison evidence](https://github.com/Plainedge/style-guide/issues/15) still lacks a complete separate mouse-only and keyboard-only matrix, timed first-use observations, mistaken clicks and measured contrast across textured regions. The owner chose the direction by visual review. Automated timings would not describe that experience.
 - The minimum comfortable window across display scales, integrated-graphics frame times, stalls, memory use and native desktop motion parity remain unverified. Treat the [motion examples](../../../guide/motion.md) as browser evidence.
-- The [representative interfaces](../../survey-table/interfaces.md) cover passage recovery in an illustrated Chronicle, dense settings and filtered tables. The Atlas globe belongs to the [application that uses it](../../../discovery/priority-workflows.md#design-tradeoffs).
+- The [representative interfaces](../../../examples/interfaces.md) cover passage recovery in an illustrated Chronicle, dense settings and filtered tables. The Atlas globe belongs to the [application that uses it](../../../discovery/priority-workflows.md#design-tradeoffs).

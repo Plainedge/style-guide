@@ -1,6 +1,6 @@
 # Trial of Silence
 
-Try the [approved Discovery walkthrough](../../discovery/discovery-brief.md#trial-of-silence) at three different desks. Each uses the same [resettable workspace](https://github.com/Plainedge/style-guide/issues/13). These are the original alternatives. See the [comparison and decision](comparison/README.md) or go directly to the [approved Survey Table Minimalist reference](../survey-table/README.md).
+Try the [approved Discovery walkthrough](../../discovery/discovery-brief.md#trial-of-silence) at three different desks. Each uses the same [resettable workspace](https://github.com/Plainedge/style-guide/issues/13). These are the original alternatives. See the [comparison and decision](comparison/README.md) or go directly to the [approved Survey Table Minimalist reference](../../examples/README.md).
 
 ## Run and reset
 

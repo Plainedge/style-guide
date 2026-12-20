@@ -12,12 +12,23 @@
 #chapters button { gap: .8rem; padding: .65rem; }
 #chapters svg { color: var(--muted); }
 #chapters [aria-pressed=true] svg { color: var(--gold); }
-#returnDesk { margin-top: auto; color: var(--gold); justify-content: space-between; }
+#returnDesk { color: var(--gold); justify-content: space-between; }
+.guide-index { margin-top: auto; padding: .4rem .6rem; }
+.guide-index, .chapter-heading a {
+  color: var(--gold); text-decoration: none; white-space: nowrap; font-size: .875rem;
+}
+.guide-index:hover, .chapter-heading a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.chapter-heading {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--trim);
+}
+.chapter-heading h2 { margin-right: auto; }
+.chapter-heading a { padding-block: .4rem; }
 .specimens { overflow: auto; padding: clamp(1.6rem, 4vw, 4.5rem) 6%; }
 .specimens > section { max-width: 65rem; margin: 0 auto; }
 .specimens h2 {
   font: small-caps clamp(1.95rem, 2.6vw, 2.9rem)/1.15 var(--serif);
-  letter-spacing: .04em; color: var(--ink); padding-bottom: 1rem; border-bottom: 1px solid var(--trim);
+  letter-spacing: .04em; color: var(--ink);
 }
 .specimens h3 {
   text-transform: uppercase; font: .8rem Bahnschrift, sans-serif; letter-spacing: .14em;

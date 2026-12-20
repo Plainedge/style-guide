@@ -10,7 +10,7 @@ Align related tools in compact horizontal bands. Spend the recovered space on re
 
 ### Spacing and density
 
-The [desk](../art-direction/survey-table/index.html) uses the [root text size](typography.md) for spacing and border-box sizing. Paired measurements below give vertical then horizontal padding.
+The [desk](../index.html#desk) uses the [root text size](typography.md) for spacing and border-box sizing. Paired measurements below give vertical then horizontal padding.
 
 | Region | Reference measurement | Purpose |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Maintain the visible passage across reflow using a content anchor and position w
 
 ## Example
 
-Put a region map in the main pane with a collapsible inspector beside it. When the index opens over the map, retain the selected region. Restoring the inspector should reveal the same region's details. The [Navigation example](../art-direction/survey-table/index.html#components/navigation) shows a divider sizing the left pane instead.
+Put a region map in the main pane with a collapsible inspector beside it. When the index opens over the map, retain the selected region. Restoring the inspector should reveal the same region's details. The [Navigation example](../index.html#components/navigation) shows a divider sizing the left pane instead.
 
 ## How to check it
 

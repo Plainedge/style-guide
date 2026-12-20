@@ -1,8 +1,8 @@
 # Survey Table Minimalist
 
-Open [the standalone desk](index.html) in a desktop browser. The entire example runs offline from this folder. To inspect the examples, choose **Components** or open the [component showcase](index.html#components). **Workspace** or **Esc** returns to the desk.
+Open the [interactive style guide](../index.html) at the package root in a desktop browser. Choose **Workspace** or press **Esc** to try the [desk](../index.html#desk). Choose **Components** to resume the showcase. Keep this folder beside the HTML file so the examples can load their scripts, styles and illustrations offline.
 
-The owner selected this version from the [three Trial of Silence desks](../trial-of-silence/README.md). The [guide index](../../guide/README.md) links the adopted decisions extracted from the desk and its showcase. The [corrections guideline](../../guide/corrections.md) explains when to use the inline diff in the showcase and the compact comparison on the desk.
+The owner selected this version from the [three Trial of Silence desks](https://github.com/Plainedge/style-guide/blob/main/art-direction/trial-of-silence/README.md). The [guide index](../guide/README.md) links the adopted decisions extracted from the desk and its showcase. The [corrections guideline](../guide/corrections.md) explains when to use the inline diff in the showcase and the compact comparison on the desk.
 
 ## Try the desk
 
@@ -20,9 +20,9 @@ The curved arrow on the desk resets its records and chats after confirmation. Re
 | Controls | Create an entry, change its section and draft status, and compare button and validation states. |
 | Navigation | Search, collapse groups, switch sections, open and close tabs, and resize the index. |
 | Conversation | Browse history, compare Viewing with Current, send a reply and start a new conversation. |
-| [Corrections](index.html#components/corrections) | Compare the removed (−) and proposed (+) lines in context. Accept applies the edit and leaves it unsaved. Reject keeps the current passage. Restore the example to try a conflicting edit. |
+| [Corrections](../index.html#components/corrections) | Compare the removed (−) and proposed (+) lines in context. Accept applies the edit and leaves it unsaved. Reject keeps the current passage. Restore the example to try a conflicting edit. |
 | Feedback & overlays | Inspect warnings, open a dialog or popover, focus the plus icon for its tooltip and request a reply. |
-| [Map & motion](index.html#components/artwork) | Choose **Show all animations** to play the traveller and all 16 animated landmarks together. The bridge is static. Leaving the section or enabling reduced motion stops the preview. |
+| [Map & motion](../index.html#components/artwork) | Choose **Show all animations** to play the traveller and all 16 animated landmarks together. The bridge is static. Leaving the section or enabling reduced motion stops the preview. |
 
 ## Try the representative interfaces
 
@@ -30,9 +30,9 @@ Open **Components → Interfaces** to try the three tasks reviewed in [Phase 4](
 
 | Interface | Try it |
 | --- | --- |
-| [Route settings](index.html#components/settings) | Search for **frost**, change the limit and compare the route before saving. |
-| [Illustrated Chronicle](index.html#components/chronicle) | Read *The last crossing*, hide Contents, mark a passage and resume it from another chapter. |
-| [Trade ledger](index.html#components/ledger) | Combine filters, search by vessel, sort by silver and recover from an empty result. |
+| [Route settings](../index.html#components/settings) | Search for **frost**, change the limit and compare the route before saving. |
+| [Illustrated Chronicle](../index.html#components/chronicle) | Read *The last crossing*, hide Contents, mark a passage and resume it from another chapter. |
+| [Trade ledger](../index.html#components/ledger) | Combine filters, search by vessel, sort by silver and recover from an empty result. |
 
 ## Verify the example
 

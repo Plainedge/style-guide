@@ -8,7 +8,7 @@ Use icons to identify recurring objects or actions. Use illustration where the i
 
 ### Working icons
 
-Use simple outlined silhouettes. The [icon paths and renderer](../art-direction/survey-table/desk.js) draw a 24 × 24 coordinate grid at 17 × 17 CSS pixels with a 1.65-unit stroke, round caps and joins, no fill and inherited color. The sidebar toggle enlarges the glyph to 1.35rem. Size the surrounding [button](controls.md) separately.
+Use simple outlined silhouettes. The [icon paths and renderer](../examples/desk.js) draw a 24 × 24 coordinate grid at 17 × 17 CSS pixels with a 1.65-unit stroke, round caps and joins, no fill and inherited color. The sidebar toggle enlarges the glyph to 1.35rem. Size the surrounding [button](controls.md) separately. The [asset directory](../assets/README.md) provides standalone SVGs.
 
 - Repeat one symbol for the same meaning. The reference uses a plus for New, a check for acceptance, a cross for closing or rejection, a curved arrow for reset, and a magnifier for search. Give the cross a name specific to its context.
 - Give important or ambiguous actions a visible verb. The quill accompanies **Save** and the envelope accompanies **Send**. Supply an accessible name for an icon-only action. Hide a redundant glyph from assistive technology.
@@ -18,9 +18,9 @@ Use simple outlined silhouettes. The [icon paths and renderer](../art-direction/
 
 Give dense controls the least ornament. Use small, purposeful marks next to names and reserve detailed drawing for an area with its own space, such as the header. Reduce decoration first when text or actions become crowded. Keep illustrations out of pointer and keyboard navigation unless they actually perform an action.
 
-The [map](../art-direction/survey-table/index.html#components/artwork) is a worked example. Fine muted contours, tiny outlined landmarks and a dotted warm route sit between identity and tools. The edges fade before the controls. The map uses a 52-unit vertical view, reframes with available width and moves to its own 2.4rem row below a 37rem header width. The marks and landscape remain recognizable at rest. See [motion](motion.md) for playback.
+The [map](../index.html#components/artwork) is a worked example. Fine muted contours, tiny outlined landmarks and a dotted warm route sit between identity and tools. The edges fade before the controls. The map uses a 52-unit vertical view, reframes with available width and moves to its own 2.4rem row below a 37rem header width. The marks and landscape remain recognizable at rest. See [motion](motion.md) for playback.
 
-The archive's geography, insignia and named people belong to the sample. Reuse its level of detail, line quality and separation of drawing from text. The [inline SVG](../art-direction/survey-table/index.html) contains the original shapes.
+The archive's geography, insignia and named people belong to the sample. Reuse its level of detail, line quality and separation of drawing from text. The [inline SVG](../index.html#desk) contains the original shapes.
 
 ## Example
 

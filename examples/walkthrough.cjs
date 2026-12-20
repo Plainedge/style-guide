@@ -2,9 +2,10 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const { pathToFileURL } = require("node:url");
+const { pathToFileURL, fileURLToPath } = require("node:url");
+const { existsSync } = require("node:fs");
 
-const url = pathToFileURL(path.join(__dirname, "index.html")).href;
+const url = pathToFileURL(path.join(__dirname, "..", "index.html")).href;
 async function verify(browser, width, height) {
   const page = await browser.newPage({ offline: true, viewport: { width, height }, reducedMotion: "no-preference" });
   page.setDefaultTimeout(3500);
@@ -37,6 +38,21 @@ async function verify(browser, width, height) {
     assert.match(await text("#note"), /must not flinch or turn/);
   }
   await page.goto(url);
+  assert.ok(await el("#catalog").isVisible());
+  assert.ok(await el("#type").isVisible());
+  assert.equal(await text(".brand"), "Plainedge");
+  const links = await el("#catalog .guide-index, .chapter-heading a").evaluateAll(nodes => nodes.map(a => a.href));
+  assert.equal(links.length, 23);
+  for (const link of links) assert.ok(existsSync(fileURLToPath(link)), link);
+  await click('#chapters [aria-controls="controls"]');
+  await el("#controls").waitFor();
+  assert.equal(page.url(), url + "#components/controls");
+  await page.goBack();
+  await el("#type").waitFor();
+  await click("#components");
+  await el("#catalog").waitFor({ state: "hidden" });
+  assert.equal(page.url(), url + "#desk");
+  assert.equal(await text(".brand"), "Asterfall");
   assert.equal(await el("#direction, #minimal").count(), 0);
   assert.equal(await el("#tree button").count(), 30);
   assert.equal(await text("#editor .md-h1"), "High Warden Varrick");

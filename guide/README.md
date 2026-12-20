@@ -26,10 +26,12 @@ Survey Table Minimalist is the approved visual baseline for Plainedge projects. 
 
 ## Applying the guide
 
-Start with the task. For example, a settings editor needs the palette, typography, controls and feedback. Add navigation if it has many categories. An editor with an assistant also needs pane sizing, conversation and change review.
+1. Identify the task and the states a user can reach. Pick the closest [visual reference](../references/README.md) and read the linked decisions. For a new screen, also start with color, typography, layout and surfaces.
+2. Map the roles to the project's own theme and controls. Reuse existing project components and [copy any needed SVGs](../assets/README.md). Keep the application's data, persistence and domain logic in the project. Flag conflicts with adopted behavior before changing what an action does.
+3. Compare the result at a similar size and follow each relevant guideline's checks. Try real labels, keyboard navigation, resizing and enlarged text. Report what you verified, any local exceptions and checks that remain pending. If a pattern is missing, combine existing ones and identify any new choice as a local decision.
 
-The named roles and measurements describe the reference at its default desktop density. Map them to the target platform's theme and text scaling. Keep the visual hierarchy and observable behavior when adapting the dimensions. The fictional archive, its data, exact artwork, keyboard bindings and editor dependencies belong to the example.
+The measurements describe the reference at its default desktop density. Adapt dimensions to the platform's text scaling while preserving visual hierarchy and observable behavior. The fictional archive, its data, full map, story illustrations, keyboard bindings and editor dependencies belong to the example.
 
-Open the [working desk](../art-direction/survey-table/index.html) or [component showcase](../art-direction/survey-table/index.html#components) from a local checkout. Follow the checks in each relevant guideline. The [run instructions](../art-direction/survey-table/README.md) include the automated walkthrough. The examples cover desktop browser interactions. Test native rendering, different display scales, long illustrated reading and graphics-heavy views in their own contexts.
+Open the [working desk](../index.html#desk) or [component showcase](../index.html#components) from a local checkout. The [automated walkthrough](../examples/README.md#verify-the-example) covers the desktop browser reference. Verify native rendering, assistive technology and performance in the target application.
 
-[Project charter](../README.md) · [Guideline template](../templates/guideline.md)
+[Project charter](../README.md) · [Guideline template](https://github.com/Plainedge/style-guide/blob/main/templates/guideline.md)

@@ -38,7 +38,7 @@
     for (const item of paragraphs) {
       const block = document.createElement(typeof item === "string" ? "p" : "figure");
       if (typeof item === "string") block.textContent = item;
-      else block.innerHTML = '<img loading="lazy" src="art/' + item.image + '.png" alt="' + item.alt +
+      else block.innerHTML = '<img loading="lazy" src="examples/art/' + item.image + '.png" alt="' + item.alt +
         '"><figcaption>' + item.caption + '</figcaption>';
       chapter.append(block);
     }

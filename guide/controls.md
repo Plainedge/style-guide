@@ -2,7 +2,7 @@
 
 ## When to use it
 
-Use these patterns for toolbars, forms, search fields and action groups. See [Controls](../art-direction/survey-table/index.html#components/controls) for working fields and side-by-side state samples.
+Use these patterns for toolbars, forms, search fields and action groups. See [Controls](../index.html#components/controls) for working fields and side-by-side state samples.
 
 ## Decision
 

@@ -6,6 +6,19 @@
   const toggle = $("#components");
   const workspace = $("main");
   const specimens = $(".specimens");
+  const guidelines = {
+    type: "typography", controls: "controls", navigation: "navigation",
+    conversation: "conversation", corrections: "corrections", feedback: "feedback",
+    artwork: "iconography", settings: "controls", chronicle: "typography", ledger: "navigation"
+  };
+  function referenceLink(label, href) {
+    const link = document.createElement("a");
+    link.textContent = label + " ↗";
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }
   let previousFocus;
   function showCatalog(open) {
     if (open !== catalog.hidden) return;
@@ -19,6 +32,8 @@
     }
     workspace.inert = open;
     catalog.hidden = !open;
+    $(".brand").textContent = open ? "Plainedge" : "Asterfall";
+    $(".desk-name span").textContent = open ? "Style guide" : "Survey Table";
     $("#reset").hidden = open;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.innerHTML = open ? icon("sidebar") + "Workspace" : icon("collection") + "Components";
@@ -31,8 +46,11 @@
     }
   }
   toggle.onmousedown = event => event.preventDefault();
-  toggle.onclick = () => showCatalog(catalog.hidden);
-  $("#returnDesk").onclick = () => showCatalog(false);
+  toggle.onclick = () => {
+    const current = $("#chapters [aria-pressed=true]").getAttribute("aria-controls");
+    location.hash = catalog.hidden ? "components/" + current : "desk";
+  };
+  $("#returnDesk").onclick = () => { location.hash = "desk"; };
   document.addEventListener("keydown", event => {
     if (catalog.hidden || event.key !== "Escape" || $("dialog[open], :popover-open")) return;
     if ($(".tip:not(.dismissed):is(:focus-within,:hover)")) {
@@ -40,13 +58,20 @@
       return;
     }
     if (event.target.matches('input[type="search"]') && event.target.value) return;
-    showCatalog(false);
+    location.hash = "desk";
   });
   for (const chapter of chapters) {
     const { title, iconName } = chapter.dataset;
+    const bar = document.createElement("div");
+    bar.className = "chapter-heading";
     const heading = document.createElement("h2");
     heading.textContent = title;
-    chapter.prepend(heading);
+    bar.append(heading, referenceLink("Guideline", "guide/" + guidelines[chapter.id] + ".md"));
+    if (chapter.id === "artwork") {
+      bar.append(referenceLink("Motion", "guide/motion.md"), referenceLink("Assets", "assets/README.md"));
+    }
+    bar.append(referenceLink("Screenshot", "references/" + chapter.id + ".png"));
+    chapter.prepend(bar);
     const button = document.createElement("button");
     if (chapter.id === "settings") {
       const group = document.createElement("div");
@@ -57,13 +82,7 @@
     button.innerHTML = icon(iconName) + title;
     button.setAttribute("aria-controls", chapter.id);
     button.setAttribute("aria-pressed", String(!chapter.hidden));
-    button.onclick = () => {
-      if (chapter.id !== "artwork") previewMotion("off");
-      if (chapter.id !== "feedback" && pending) finishRequest();
-      for (const sibling of chapters) sibling.hidden = sibling !== chapter;
-      for (const entry of $("#chapters").querySelectorAll("button")) entry.setAttribute("aria-pressed", String(entry === button));
-      specimens.scrollTop = 0;
-    };
+    button.onclick = () => { location.hash = "components/" + chapter.id; };
     $("#chapters").append(button);
   }
 
@@ -453,9 +472,20 @@
   syncMotion();
   function openSection() {
     const [view, section] = location.hash.slice(1).split("/");
-    if (view !== "components") return;
-    const chapter = chapters.find(item => item.id === section);
-    if (chapter) $('#chapters [aria-controls="' + chapter.id + '"]').click();
+    if (view === "desk") {
+      document.title = "Survey Table · Asterfall";
+      showCatalog(false);
+      return;
+    }
+    const chapter = chapters.find(item => item.id === section) || chapters[0];
+    document.title = chapter.dataset.title + " · Plainedge style guide";
+    if (chapter.id !== "artwork") previewMotion("off");
+    if (chapter.id !== "feedback" && pending) finishRequest();
+    for (const sibling of chapters) sibling.hidden = sibling !== chapter;
+    for (const entry of $("#chapters").querySelectorAll("button")) {
+      entry.setAttribute("aria-pressed", String(entry.getAttribute("aria-controls") === chapter.id));
+    }
+    specimens.scrollTop = 0;
     showCatalog(true);
   }
   window.addEventListener("hashchange", openSection);

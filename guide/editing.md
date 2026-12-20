@@ -12,7 +12,7 @@ Keep the user in one reading surface. Place category and publication state above
 
 Show the formatted result at rest. Reveal the source delimiters of the heading, list marker, link or emphasis being edited as the caret enters it. Keep unrelated spans formatted. Preserve the source for copying, saving and undo. Unsupported syntax stays editable.
 
-Underlined gold links open the referenced object in preview. When editing the link, allow ordinary clicks to position the caret. In the [reference editor](../art-direction/survey-table/editor.js), Ctrl+click or Ctrl+Enter follows the link from source. Use stable destinations so renaming a target preserves existing link text. If the first heading supplies the title, update the [tab and index](navigation.md) together, with an untitled fallback.
+Underlined gold links open the referenced object in preview. When editing the link, allow ordinary clicks to position the caret. In the [reference editor](../examples/editor.js), Ctrl+click or Ctrl+Enter follows the link from source. Use stable destinations so renaming a target preserves existing link text. If the first heading supplies the title, update the [tab and index](navigation.md) together, with an untitled fallback.
 
 ### State and recovery
 
@@ -28,7 +28,7 @@ A draft can be saved while remaining a draft. When the application writes to sto
 
 ## Example
 
-In [Typography](../art-direction/survey-table/index.html#components/type), edit the bold phrase, then follow the link to the second entry. In the [desk](../art-direction/survey-table/index.html), rename a draft, make a second edit and undo it. The earlier name change still needs saving.
+In [Typography](../index.html#components/type), edit the bold phrase, then follow the link to the second entry. In the [desk](../index.html#desk), rename a draft, make a second edit and undo it. The earlier name change still needs saving.
 
 ## How to check it
 

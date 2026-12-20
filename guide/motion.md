@@ -6,7 +6,7 @@ Use this decision for ambient illustration, brief waits and previews. It also ap
 
 ## Decision
 
-Keep editing, selection and decisions immediate. Use motion to give life to an illustration or accompany an already meaningful status. The user can keep the artwork while disabling movement. The [working preview](../art-direction/survey-table/index.html#components/artwork) demonstrates the following effects.
+Keep editing, selection and decisions immediate. Use motion to give life to an illustration or accompany an already meaningful status. The user can keep the artwork while disabling movement. The [working preview](../index.html#components/artwork) demonstrates the following effects.
 
 | Trigger | Motion in the Survey Table | Resting or reduced behavior |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Keep editing, selection and decisions immediate. Use motion to give life to an i
 | Reply is pending | A second traveller walks in place over passing terrain beside **Responding…** | Keep meaningful status text while work is pending. Show an available result immediately |
 | Preview walk or Show all animations | Loop the response preview alone or with the 16 landmark gestures together. The bridge remains static. | Disable preview playback. Stop previews on leaving their section |
 
-The [timing code](../art-direction/survey-table/desk.js), [drawing styles](../art-direction/survey-table/map.css) and [preview controls](../art-direction/survey-table/components.js) implement these examples. Their timings describe this artwork. The scripted 1.8-second wait demonstrates a pending reply. In a live application, let the actual request determine its duration. Keep the message, draft and result independent of animation frames.
+The [timing code](../examples/desk.js), [drawing styles](../examples/map.css) and [preview controls](../examples/components.js) implement these examples. Their timings describe this artwork. The scripted 1.8-second wait demonstrates a pending reply. In a live application, let the actual request determine its duration. Keep the message, draft and result independent of animation frames.
 
 Honor either the system preference or an explicit Reduce motion choice. Apply changes during playback. Stop previews, settle the figure and preserve feedback without delay. Keep a new effect experimental until its input responsiveness, cost and reduced behavior have been checked on its intended platforms.
 

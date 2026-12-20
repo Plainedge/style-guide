@@ -25,7 +25,7 @@ Use [pending feedback](feedback.md) for a wait. If a message proposes a change, 
 
 ## Example
 
-In [Conversation](../art-direction/survey-table/index.html#components/conversation), open an older exchange and type a reply. Visit the current thread and return. Send the draft and check the two status labels. For a generation-file editor with one assistant, carry over the history, message and input behavior and omit the assistant picker.
+In [Conversation](../index.html#components/conversation), open an older exchange and type a reply. Visit the current thread and return. Send the draft and check the two status labels. For a generation-file editor with one assistant, carry over the history, message and input behavior and omit the assistant picker.
 
 ## How to check it
 
